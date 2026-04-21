@@ -1,0 +1,34 @@
+# Font binaries — fetched via scripts/fetch-fonts.sh
+fonts/*.ttf
+fonts/*.otf
+
+# Render output
+sd/
+out/
+today.png
+*.jpg
+*.jpeg
+
+# Allow PNGs under docs/ for README assets, but ignore everything else
+*.png
+!docs/**/*.png
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# Local secrets (see WIFI_CONFIG.example.py)
+WIFI_CONFIG.py
+
+# oh-my-claudecode session state
+.omc/
+
+# Editor
+.vscode/
+.idea/
