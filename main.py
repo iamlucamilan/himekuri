@@ -118,6 +118,7 @@ def _show_http(date, wlan):
     import urequests
     gc.collect()
     url = "{}/{}.png".format(_base_url(), date)
+    tmp = "/today.png"
     try:
         r = urequests.get(url)
         status = r.status_code
@@ -125,9 +126,17 @@ def _show_http(date, wlan):
             fallback_screen("HTTP {} for\n{}".format(status, date))
             r.close()
             return
-        buf = r.content
+        # Stream to flash in small chunks. Loading r.content into RAM alongside
+        # the 128 KB framebuffer + TLS state blows the Pico W heap (ENOMEM).
+        with open(tmp, "wb") as f:
+            while True:
+                chunk = r.raw.read(512)
+                if not chunk:
+                    break
+                f.write(chunk)
         r.close()
-        png.open_RAM(memoryview(buf))
+        gc.collect()
+        png.open_file(tmp)
         png.decode(0, 0)
         graphics.update()
     except Exception as e:
