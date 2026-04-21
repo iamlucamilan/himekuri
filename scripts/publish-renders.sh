@@ -32,7 +32,8 @@ if git show-ref --verify --quiet refs/heads/gh-pages \
     git worktree add "$WORKTREE" gh-pages
 else
     git worktree add --orphan -b gh-pages "$WORKTREE"
-    rm -rf "$WORKTREE"/* "$WORKTREE"/.[!.]* 2>/dev/null || true
+    # Clear the inherited index/tree but preserve the .git pointer file.
+    (cd "$WORKTREE" && git rm -rf . >/dev/null 2>&1 || true)
 fi
 
 echo "sync    rsync renders into worktree"
